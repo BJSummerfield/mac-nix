@@ -13,28 +13,15 @@
   };
 
   outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nix-homebrew }:
-    let
-      # system = "aarch64-darwin";
-      pkgs = import nixpkgs {
-        system = "aarch64-darwin";
-        config = {
-          allowUnfree = true;
-
-        };
-      };
-
-      configuration = import ./config
-        {
-          pkgs = pkgs;
-          self = self;
-        };
-    in
     {
       darwinConfigurations."mac" = nix-darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        specialArgs = { inherit self; };
         modules = [
-          #config
-          configuration
-          # homebrew 
+          # Base Configuration
+          ./config
+
+          # Homebrew
           nix-homebrew.darwinModules.nix-homebrew
           {
             nix-homebrew = {
@@ -44,18 +31,19 @@
             };
           }
 
-          #overlays
-          {
-            nixpkgs.overlays = import ./overlays;
-          }
+          # Overlays
+          { nixpkgs.overlays = import ./overlays; }
 
-          # home-manager
+          # Home Manager
           home-manager.darwinModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.users.brian = import ./home.nix;
           }
+
+          # Allow unfree packages
+          { nixpkgs.config.allowUnfree = true; }
         ];
       };
     };
