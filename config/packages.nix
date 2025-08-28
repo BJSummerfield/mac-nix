@@ -25,6 +25,11 @@
   # Homebrew packages
   homebrew = {
     enable = true;
+    onActivation = {
+      autoUpdate = true;
+      cleanup = "uninstall";
+      upgrade = true;
+    };
     casks = [
       "hammerspoon"
       "docker"
@@ -34,9 +39,6 @@
       "microsoft-teams"
       "firefox@developer-edition"
       "microsoft-edge"
-    ];
-    brews = [
-      "gemini-cli"
     ];
     masApps = {
       "Xcode" = 497799835;
