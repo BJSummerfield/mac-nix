@@ -38,10 +38,10 @@
       "keybase"
       "microsoft-teams"
       "firefox@developer-edition"
-      "microsoft-edge"
+      # "microsoft-edge"
     ];
-    masApps = {
-      "Xcode" = 497799835;
-    };
+    # masApps = {
+    #   "Xcode" = 497799835;
+    # };
   };
 }
