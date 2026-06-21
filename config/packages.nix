@@ -3,6 +3,7 @@
   # System-wide packages available to all users
   environment.systemPackages = with pkgs; [
     ffmpeg
+    libaacs
     _1password-cli
     helix
     zoxide
@@ -31,6 +32,7 @@
       upgrade = true;
     };
     casks = [
+      "utm"
       "hammerspoon"
       "docker"
       "ghostty"
@@ -38,10 +40,12 @@
       "keybase"
       "microsoft-teams"
       "firefox@developer-edition"
+      "tailscale"
+      "vlc"
       # "microsoft-edge"
     ];
-    # masApps = {
-    #   "Xcode" = 497799835;
-    # };
+    masApps = {
+      # "Xcode" = 497799835;
+    };
   };
 }
