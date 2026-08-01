@@ -12,8 +12,8 @@
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
     # Shared modules from the NixOS config until the two flakes merge.
-    # Refresh with: nix flake update nixcfg
-    nixcfg.url = "path:/Users/brian/projects/nix/nixcfg";
+    # Follows the locally checked-out branch; refresh with: nix flake update nixcfg
+    nixcfg.url = "git+file:///Users/brian/projects/nix/nixcfg";
   };
 
   outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nix-homebrew, ... }:

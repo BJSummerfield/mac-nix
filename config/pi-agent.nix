@@ -13,7 +13,7 @@ let
     tag=$(basename ${nixcfg} | cut -c1-8)
     if ! docker image inspect "pi-agent:$tag" >/dev/null 2>&1; then
       echo "building pi-agent image (first run after an update takes a while)..." >&2
-      out=$(nix build --no-link --print-out-paths "${nixcfg}#pi-agent-image")
+      out=$(nix build --no-link --print-out-paths "path:${nixcfg}#packages.aarch64-linux.pi-agent-image")
       docker load < "$out"
       docker tag pi-agent:latest "pi-agent:$tag"
     fi
