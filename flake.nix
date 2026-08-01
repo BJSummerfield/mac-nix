@@ -10,13 +10,17 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+
+    # Shared modules from the NixOS config until the two flakes merge.
+    # Refresh with: nix flake update nixcfg
+    nixcfg.url = "path:/Users/brian/projects/nix/nixcfg";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nix-homebrew }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nix-homebrew, ... }:
     {
       darwinConfigurations."mac" = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
-        specialArgs = { inherit self; };
+        specialArgs = { inherit self inputs; };
         modules = [
           # Base Configuration
           ./config
@@ -39,6 +43,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.brian = import ./home.nix;
           }
 

@@ -3,7 +3,6 @@
   # System-wide packages available to all users
   environment.systemPackages = with pkgs; [
     ffmpeg
-    libaacs
     _1password-cli
     helix
     zoxide
@@ -13,6 +12,8 @@
     eza
     lazygit
     gh
+    lumen
+    claude-code
   ];
 
   # User-specific packages managed by Home Manager
@@ -31,9 +32,13 @@
       cleanup = "uninstall";
       upgrade = true;
     };
+    brews = [
+      "libaacs"
+    ];
     casks = [
       "utm"
       "hammerspoon"
+      "thunderbird"
       "docker"
       "ghostty"
       "1password"

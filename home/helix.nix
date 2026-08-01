@@ -48,7 +48,6 @@
           name = "javascript";
           language-servers = [
             { name = "typescript-language-server"; except-features = [ "format" ]; }
-            "biome"
           ];
           auto-format = true;
         }
@@ -56,11 +55,10 @@
           name = "json";
           language-servers = [
             { name = "vscode-json-language-server"; except-features = [ "format" ]; }
-            "biome"
           ];
           formatter = {
-            command = "biome";
-            args = [ "format" "--indent-style" "space" "--stdin-file-path" "file.json" ];
+            command = "prettier";
+            args = [ "--parser" "typescript" ];
           };
           auto-format = true;
         }
@@ -68,11 +66,10 @@
           name = "jsx";
           language-servers = [
             { name = "typescript-language-server"; except-features = [ "format" ]; }
-            "biome"
           ];
           formatter = {
-            command = "biome";
-            args = [ "format" "--indent-style" "space" "--stdin-file-path" "file.jsx" ];
+            command = "prettier";
+            args = [ "--parser" "typescript" ];
           };
           auto-format = true;
         }
@@ -80,11 +77,10 @@
           name = "tsx";
           language-servers = [
             { name = "typescript-language-server"; except-features = [ "format" ]; }
-            "biome"
           ];
           formatter = {
-            command = "biome";
-            args = [ "format" "--indent-style" "space" "--stdin-file-path" "file.tsx" ];
+            command = "prettier";
+            args = [ "--parser" "typescript" ];
           };
           auto-format = true;
         }
@@ -131,8 +127,8 @@
       cargo
       rustfmt
       biome
-      nodePackages.prettier
-      nodePackages.typescript-language-server
+      prettier
+      typescript-language-server
       nil
       nixd
       nixpkgs-fmt
