@@ -32,13 +32,9 @@
       cleanup = "uninstall";
       upgrade = true;
     };
-    brews = [
-      "libaacs"
-    ];
     casks = [
       "utm"
       "hammerspoon"
-      "thunderbird"
       "docker"
       "ghostty"
       "1password"
@@ -46,8 +42,6 @@
       "microsoft-teams"
       "firefox@developer-edition"
       "tailscale"
-      "vlc"
-      # "microsoft-edge"
     ];
     masApps = {
       # "Xcode" = 497799835;
